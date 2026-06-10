@@ -1,0 +1,23 @@
+<!-- <p>users works!</p>
+ <div *ngFor="let u of users" class="card">
+     <span>{{u.name}}</span>
+     <span>
+        <a [routerLink]="['/usercard',u.id,u.name]" routerLinkActive="active">profile</a>
+        </span>
+ </div> -->
+
+<!-- <h3>Users List</h3>
+<div *ngFor="let u of users">
+  {{ u.name }}
+</div>
+<hr /> -->
+<!-- Links to apply filters -->
+<!-- <a [routerLink]="['/users']">All Users</a> |
+<a [routerLink]="['/users']" [queryParams]="{ active: true }">Active Users</a> -->
+
+<h2>this is users component</h2>
+<div *ngFor="let u of filteredUsers" class="card p-2 m-2">
+  <!-- class="card p-2 m-2" is a bootstrap class -->
+  <strong>{{ u.name }}</strong
+  >({{ u.role }})
+</div>

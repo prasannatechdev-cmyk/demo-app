@@ -1,0 +1,52 @@
+<div class="container mobile-table">
+  <div class="headers">
+    <h2 class="table-title">MANAGE MOBILES</h2>
+    <button class="btn add" (click)="addmobiles()">Add mobiles</button>
+  </div>
+  <table class="table">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Mobile</th>
+        <th>Price(Rs)</th>
+        <th>RAM</th>
+        <th>Storage</th>
+        <th></th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody class="text-center">
+      <tr *ngFor="let m of mobiles; index as i">
+        <td>{{ m['id'] }}</td>
+        <td>{{ m['name'] }}</td>
+        <td>{{ m['price'] }}</td>
+        <td>{{ m['ram'] }}</td>
+        <td>{{ m['storage'] }}</td>
+
+        <td><button class="btn btn-success" (click)="editmobile(m, i)">Edit</button></td>
+        <td><button class="btn btn-danger" (click)="deletemobiles(i)">Delete</button></td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+<div class="container" *ngIf="showform">
+  <div class="container-form">
+    <div class="card w-50 p-5">
+      <h1>{{ heading }}</h1>
+      <div class="form-group">
+        name:<input type="text" class="form-control" [(ngModel)]="name" /> price:<input
+          type="text"
+          class="form-control"
+          [(ngModel)]="price"
+        />
+        ram:<input type="text" class="form-control" [(ngModel)]="ram" /> storage:<input
+          type="text"
+          class="form-control"
+          [(ngModel)]="storage"
+        />
+        <button class="btn btn-success" (click)="saveMobile()">submit</button>
+        <button class="btn btn-danger" (click)="closeForm()">Close</button>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,47 @@
+// let initialstate={
+//     name:"",
+//     email:"",
+//     mobile:""
+// }
+
+
+
+
+// export function userReducer(state=initialstate,action:any){
+
+// switch(action.type){
+//     case 'name-edit':
+//       return { ...state,name:action.payload}
+
+//     case 'name-edit':
+//       return { ...state,email:action.payload}
+//     case 'name-edit':
+//       return { ...state,mobile:action.payload}  
+//     default: 
+//       return state
+
+
+
+
+//     }  
+
+
+// }
+
+
+
+
+
+
+
+
+
+// import { createReducer } from '@ngrx/store';
+
+// export const initialUserState = {
+//   name: 'Guest'
+// };
+
+// export const userReducer = createReducer(
+//   initialUserState
+// );

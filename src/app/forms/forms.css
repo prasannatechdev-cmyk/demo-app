@@ -1,0 +1,30 @@
+.err-msg{
+    color:red;
+}
+.invalid{
+    color:red;
+}
+input.ng-touched.ng-invalid{
+    border:2px solid red;
+}
+input.ng-touched.ng-valid{
+    border:2px solid green;
+}
+.error-box{
+    border:2px solid red;
+}
+
+
+
+/* .styl{
+    display:flex; or d-flex
+    
+} */
+/* .btn{
+    border:2px solid black;
+}
+.stbl,td,th{
+    border:2px solid red;
+    text-align: center;
+    
+} */

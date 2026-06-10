@@ -1,0 +1,59 @@
+/* ul{
+    height:50px;
+    background-color: grey;
+    margin:0;
+    padding:10px; 
+    font-size: 1.5em;
+    display:flex;
+    gap:20px;
+    justify-content: flex-start;
+    
+}
+li
+{    list-style-type: none;   }
+
+li a
+{   line-height: 50px;
+    color:black;
+    padding:10px;
+    text-decoration: none;
+    
+} */
+
+/* ul
+{
+    background-color: grey;
+    width:100%;
+    font-size: 20px;
+    display:flex;
+    justify-content: flex-start;
+    
+    margin:0px;
+}
+ul li
+{
+
+    list-style-type: none; */
+    
+     /* margin: 0px 20px; */
+/* }
+li a
+{
+    text-decoration:none;
+    color:black;
+     line-height: 50px; */
+     /* margin: 0px 20px; */
+     /* padding:10px;
+}
+.active
+{
+    background-color: yellow;
+} */
+
+/* .right{
+    float:right;
+} */
+
+.right{
+    float:right;
+}

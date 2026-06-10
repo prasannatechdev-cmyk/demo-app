@@ -1,0 +1,10 @@
+{
+  "mobiles": [
+    { "id": 1, "name": "vivo", "price": 20000, "ram": 4, "storage": 120 },
+    { "id": 2, "name": "oppo", "price": 10000, "ram": 6, "storage": 64 },
+    { "id": 3, "name": "redmi", "price": 30000, "ram": 4, "storage": 128 }
+  ]
+}
+
+
+

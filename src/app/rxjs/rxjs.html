@@ -1,0 +1,238 @@
+<!-- <p>rxjs works!</p> -->
+<!-- ------------------SUBJECT--------------- -->
+<!-- ---simple subject------- -->
+<!-- just displayed all selectors here
+
+<div class="container">
+ <app-subject-todoform></app-subject-todoform>
+  <app-subject-todolist></app-subject-todolist>
+</div> -->
+
+<!-- <div class="container mt-4">
+    <button class="btn btn-primary mb-2">all tasks (subscribed in rxjs component)</button>
+    <ul class="list-group">
+        <li *ngFor="let t of todos" class="list-group-item">{{t}}</li>
+    </ul>
+</div> -->
+
+<!-- Explanation: -->
+<!-- Input → Button
+Button → Form.addTodo()
+Form.addTodo() → Service.addNewTodo()
+Service.addNewTodo() → Service.sendTodos()
+Service.sendTodos() → ListComponent.subscribe()
+ListComponent → UI updates -->
+
+
+<!-- ---behavior subject------- -->
+ <!-- <div class="container">
+ <app-behaviorsubject-home></app-behaviorsubject-home>
+  <app-behaviorsubject-products></app-behaviorsubject-products>
+</div> -->
+
+
+<!-- 
+    ------------Definitions of SIMPLE SUBJECT and BEHAVIOR SUBJECT--------------
+Here are **perfect, short, clear** definitions with **small examples** for both **Subject** and **BehaviorSubject**.
+
+---
+
+# 🎯 **1. Subject – Simple Definition**
+
+### ✅ **Definition**
+
+A **Subject** is an RxJS object that **broadcasts data to all subscribers**, but:
+
+* It **does NOT store the previous value**
+* Subscribers will receive **only future values**, not past ones
+* Best for **events** (clicks, actions, notifications)
+
+### ✅ **Simple Example**
+
+```ts
+let sub = new Subject();
+
+sub.subscribe(v => console.log("A:", v));
+
+sub.next(10);   // A: 10
+
+sub.subscribe(v => console.log("B:", v)); // B gets nothing (because 10 is old)
+
+sub.next(20);   // A: 20,  B: 20
+```
+
+### 🔍 **Explanation**
+
+* First subscriber gets 10
+* Second subscriber **misses 10**, because Subject doesn't remember
+* Both get 20
+
+---
+
+# 🎯 **2. BehaviorSubject – Simple Definition**
+
+### ✅ **Definition**
+
+A **BehaviorSubject** is like a Subject, but:
+
+* It **remembers the latest value**
+* When a subscriber joins, it immediately receives the **last stored value**
+* Good for **state sharing** (login info, theme, user data, cart items)
+
+### BehaviorSubject **needs an initial value**.
+
+---
+
+### ✅ **Simple Example**
+
+```ts
+let bs = new BehaviorSubject(100); // initial value
+
+bs.subscribe(v => console.log("A:", v));
+// A: 100  (gets last value immediately)
+
+bs.next(200);  
+// A: 200
+
+bs.subscribe(v => console.log("B:", v));
+// B: 200  (gets last stored value)
+
+bs.next(300);
+// A: 300, B: 300
+```
+
+### 🔍 **Explanation**
+
+* A immediately gets 100 (initial value)
+* B joins later, but still receives 200 (latest stored value)
+* Both get 300 afterwards
+
+---
+
+# 🎯 **3. When to Use Which?**
+
+### ✅ **Use Subject when**
+
+* Data is not needed after it is emitted
+* Button clicks
+* Toast messages
+* Temporary events
+* One-time actions
+
+---
+
+### ✅ Use BehaviorSubject when**
+
+* You need to store & reuse the last value
+* Login user info
+* Theme (light/dark)
+* Shopping cart
+* Loading states
+* Selected menu item
+
+---
+
+# 🎁 **Super-Short Summary**
+
+| Feature                        | Subject | BehaviorSubject |
+| ------------------------------ | ------- | --------------- |
+| Stores last value?             | ❌ No    | ✅ Yes           |
+| New subscriber gets old value? | ❌ No    | ✅ Yes           |
+| Needs initial value?           | ❌ No    | ✅ Yes           |
+| Best for                       | Events  | State           |
+
+--- -->
+
+    <!-- <router-outlet></router-outlet> -->
+
+
+
+    <!-- -----------------Replay Subject-------------- -->
+     <!-- <button class="btn btn-primary m-5" (click)="subscribe()">subscribe</button> -->
+
+     <!-- -----------------Async Subject-------------- -->
+     <!-- <button class="btn btn-primary m-5" (click)="asyncsub()">subscribe</button> -->
+
+ <!-- -----------------OPERATORS (nothing but built-in methods)-------------- -->
+   <!-- 
+   --1..creation operators--
+   of
+   form
+   range
+   interval
+   formEvent
+   --2..pipeable operators--
+   map
+   filter
+   reduce
+   retry
+   tap
+   merge
+   mergeMap
+   contat
+   take
+   takeUntil
+   join
+   forkJoin -->
+
+   FromEvent:<button class="btn btn-primary m-5" #btn>send</button>
+   <br>FromEvent:<input type="text" class="form-control w-50" #inpt>
+   <br>Debounce:<input type="text" class="form-control w-50" #dbnce>
+   
+
+
+
+ pluck, skip , distinctuntilchanged
+
+<!-- -----pluck----- 
+an observable emits the data in an object format and when we subscribe it 
+then we get all the properties of that object, so if we don't want to get 
+all the properties of the object, we want only particular property of an 
+object and to let observable to emit that particular property then we use "pluck() operator" 
+ 
+-----skip-----
+an observable emits the data number of times. if we want the data to be skip 
+for some number of times from which an observable emits 
+so, then we need to pass it in skip() operator
+
+-----distinctuntilchanged-----
+-when observable emitting data, if we don't want to pass the data to the subscribe place when it's previous data and present data are same 
+-It is used to not pass the same data to the subscribe place when previous and present data are same in observable emitted data.
+-It is used in the search in an application, when we enter any text on the field to get data from API so next time it is not required 
+to enter the previous entered data-->
+
+<!-- ------HTTP Interceptors------ -->
+ <!-- This is related to HTTP request and HTTP response
+ FrontEnd------- >server(bakend)----(http request)
+ FrontEnd< -------server(bakend)----(http response) 
+ 
+ http request is used to get data from server and display in the frontend
+ 
+ At some particular place if we want to get data from server, then from there we send http request.
+ likewise wherever we want we send requests from there and will also get responses. So here if we want to perform any common task where http request was sent and at every place where we get http response
+ then there we will write that task logic, so wherever we want we write that task logic there, but instead of writing the logic at every place, to overcome from that concept then have "http intercepts".
+
+ HTTP Interceptor is called a service.Using this, when we sent http request to the server then it will not directly move to the server, 
+ there is a code in between them so we can do any modifications if we want then after it moves to the server.likewise http response also first visit code and then displays it on the frontend.
+
+ HTTP Interceptors are used to perform any common tasks when http requests were sent and likewise gets http response,
+ instead of writing tasks in multiple places, here we just write at one place 
+ 
+ to use this we need to create a typescript file.
+ one way--- >there is a code to use interceptors, then we need to write "basic template" 
+ 
+ other way is--- >
+    STEP 1: like as how we create components using command, we have a command "ng g interceptor any-name" to get the intercept related basic code.
+            here interceptor name will be the class name of the typescript file in which we want perform any modifications. 2 files wil be generated by doing this.
+ 
+    STEP 2: we need to provide HTTP service in the root module(App module) inorder to let the interceptors to handle where http request was sent and where gets http response in applications.
+            we can use any number of interceptors in the application. to handle any number of http requests and http responses then we have to write as "multi:true". ( don't need this step in ANGULAR 20)
+    
+    STEP 3: clone http request
+             we will have code in http interceptor library, so using that we clone http request.
+
+
+
+
+
+-->

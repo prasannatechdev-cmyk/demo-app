@@ -1,0 +1,355 @@
+<!-- <p>ngrx works!</p> -->
+
+<!-- NGRX  -->
+<!--  Actually library is used to let the developer to make common tasks easily
+
+    -- is is a library based on redux pattern.
+    -- redux is also a library, is a javascript library.we can use it any where
+       whatever the functionalities that library has then redux library is used as an integrate with the angular
+    -- NGRX is a library which is created as related to angular framework.
+    -- NGRX library is used for state management in whole application.
+    -- we are using application means, to manage the common data in the application.
+    -- NGRX is high level, it is best library.
+    -- state management in whole application,
+         - here state means data,
+         - management means to access,delete,modify... the data from different places, with these we can that it is the best way. 
+    -- NGRX is one of the best way to manage while using the data between unrelated components
+        - its puprose is Global State Management.
+        - to let the common data to be effective while using the data in different components
+        - the common data which is used in different components so NGRX is used to make it effective
+          (NGRX is used to make the common data shared between different components be effective)        
+    -- we say that in library, we have state management.We have different concepts to manage that state,
+       we can manage those concepts/methods only by those states.
+    -- To use this library then we have to know some words: They are:
+       * Store
+       * Reducer
+       * Dispatch 
+       * Action 
+       * Effects 
+       * Selector    
+
+      - we can easily implement ngrx if we know the above
+      - ngrx is used to manage the complex states(complex data). 
+
+
+       ** Store **
+       -- Store means it will have data which is in complex form that is in object form. 
+       Ex: complex data
+          let data ={
+              products:[],
+              orders:[],
+              cart:[],
+              userDetails:{}
+            }
+       -- In ngrx library, to modify the data in the object, we will create a function and through this function we modify(editing,deleting,....the data) the data in that store.
+       -- we can't directly modify the data in the store, we require to use a concept named "Reducer", Reducer is a function,we can give any function name but here function is named as reducer.
+       -- this function modifies the data in the 'State'.But we will not call this function, there are some methods in the library, by the implementation the reducer function calls the library 
+        when this calls means, there is one function in library named "Dispatch" then we need to call this function then it automatically calls the "Reducer" function which is created.
+        And if we are going to modify the data in the state, what to modify and how to modify, we call this term as "action". 
+       -- when we call this "Dispatch" function then input given to the "Reducer" function will be "action". we pass an information in the action.for example, in action we give as how the date should be modify.
+       -- Reducer function will do as, it takes the previous state as input and also takes the action when we dispatch the function, based on this action it modifies the state and returns the new state. 
+          data will be updated based on the logic in the "reducer" function.
+       -- We call this "Dispatch" function in component, when we call this function we will give an input to it then NGRX calls the "reducer" function. new state will be created based on the logic written in the code.
+          and there is one state,and we configure that state.In angular application, Using this library we configure the state in the store then we get this configured data into the component it will also have some way that is "selector".
+          using this selector concept we get the data into the component where we want.
+       -- if we don't want the "reducer" function be called immediately when "Dispatch" function is called 
+          at present if data is not available to be update in the store, but later after sometime data will be available to update.
+          Suppose when we call an API, if we want the "Dispatch" to be called based on the response we get from an API. 
+          Then the concept required to use is "Effects".
+          Here dispatch will be in 2 ways, one is when data is available for the update, when dispatch is called then automatically reducer will be called.
+          But if we want the reducer function will be called only when there is any data to be update. then here "dispatch" will call the "effects" then effects will call the "API" or any asynchronous operation, suppose set timeout, then it waits until that time 
+          then after when that time completes, then it "dispatches" that data. then now data is available so dispatch will be called and then it calls "reducer" function
+          But here reducer function will not call immediately, because it calls another effects function and another data is available, so again another dispatch function will be called,then now data in the state
+          will be updated by the reducer function.
+
+
+
+
+          store ------------- > reducer
+            |                      ^
+            |                      |
+            | select               |  Action
+            |                      |   
+            |                      |   
+            |                      |
+          component --------- > Dispatch ------------- > Effects
+
+
+
+
+          example:
+          STEPS::
+           1. firstly, to use the ngrx library we need to install it using
+              ** npm install @ngrx/store@latest
+              npm install @ngrx/store@latest  ---we have to additionally write import and confugure in app module
+              ng add @ngrx/store@latest  ----it is because in the app module it configures the imports,configurations related to packages
+           
+           2. Create Reducer function  
+              --we are using ngrx to manage the data.
+              --we manage the data using "Reducer" function. can give any name but it is reducer function.
+              --create a function, it initially takes some state and we write different possibilities to manage that state.
+
+           3. Configure Store module with Reducer function in app module
+                --ngrx will have store module so has to configure in that.
+
+
+           4. How to use(select) store data 
+                --access the data in the store using "select"
+
+           5. How to update state using dispatch method.
+                --updating the data using "dispatch" method
+                --write "dispatch" method in component
+                
+
+
+
+
+1. install
+2. create "reducer.ts" file and create store and reducer function
+3. import "StoreModule" in App component 
+4. In reducer.ts, initialize the objects, export "reducer" function and in that write switch case.
+5. And in component file, in .html file write the form and create the function 
+5. And in same component file, in .ts file call that function and write the action in it,
+   and to use this data in this component, then in ".ts" file just write use the select and subscribe to that data.
+6. Action creators, should create one new ".ts" and should export the function and in that return the action 
+
+
+
+
+-->
+
+<!-- <div class="row mt-4">
+  <div class="col-2">
+    User Name:
+  </div>
+  <div class="col-4">
+    <input type="text" class="form-control" #name>
+  </div>
+  <div class="col-2">
+    <button class="btn btn-primary" (click)="updateName(name)">Update</button>
+  </div>
+</div>
+
+<div class="row mt-4">
+  <div class="col-2">
+    Email:
+  </div>
+  <div class="col-4">
+    <input type="email" class="form-control" #email>
+  </div>
+  <div class="col-2">
+    <button class="btn btn-primary" (click)="updateEmail(email)">Update</button>
+  </div>
+</div>
+
+<div class="row mt-4">
+  <div class="col-2">
+    Mobile:
+  </div>
+  <div class="col-4">
+    <input type="number" class="form-control" #mobile>
+  </div>
+  <div class="col-2">
+    <button class="btn btn-primary" (click)="updateMobile(mobile)">Update</button>
+  </div>
+</div> -->
+
+
+
+
+
+
+
+
+
+
+<!-- <table class="table table-bordered mt-4 w-50">
+  <thead>
+    <tr>
+      <th>Name:</th>
+      <th>Email:</th>
+      <th>Mobile:</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>{{user.name}}</td>
+      <td>{{user.email}}</td>
+      <td>{{user.mobile}}</td>
+    </tr>
+  </tbody>
+</table> -->
+
+
+
+
+
+
+
+<!-- below is using createReducer and createAction methods -->
+
+
+<!-- <div class="row mt-4">
+  <div class="col-2">
+    User Name:
+  </div>
+  <div class="col-4">
+    <input type="text" class="form-control" #name>
+  </div>
+  <div class="col-2">
+    <button class="btn btn-primary" (click)="editName(name)">Update</button>
+  </div>
+</div>
+
+<div class="row mt-4">
+  <div class="col-2">
+    Email:
+  </div>
+  <div class="col-4">
+    <input type="email" class="form-control" #email>
+  </div>
+  <div class="col-2">
+    <button class="btn btn-primary" (click)="editEmail(email)">Update</button>
+  </div>
+</div>
+
+<div class="row mt-4">
+  <div class="col-2">
+    Mobile:
+  </div>
+  <div class="col-4">
+    <input type="number" class="form-control" #mobile>
+  </div>
+  <div class="col-2">
+    <button class="btn btn-primary" (click)="editMobile(mobile)">Update</button>
+  </div>
+</div>
+ -->
+
+
+
+
+
+ <!-- ******************* Action creator **************** -->
+<!-- <div class="row mt-4">
+  <div class="col-2">
+    User Name:
+  </div>
+  <div class="col-4">
+    <input type="text" class="form-control" #name>
+  </div>
+  <div class="col-2">
+    <button class="btn btn-primary" (click)="editName(name)">Update</button>
+  </div>
+</div>
+
+<div class="row mt-4">
+  <div class="col-2">
+    Email:
+  </div>
+  <div class="col-4">
+    <input type="email" class="form-control" #email>
+  </div>
+  <div class="col-2">
+    <button class="btn btn-primary" (click)="editEmail(email)">Update</button>
+  </div>
+</div>
+
+<div class="row mt-4">
+  <div class="col-2">
+    Mobile:
+  </div>
+  <div class="col-4">
+    <input type="number" class="form-control" #mobile>
+  </div>
+  <div class="col-2">
+    <button class="btn btn-primary" (click)="editMobile(mobile)">Update</button>
+  </div>
+</div> -->
+
+
+<!-- 
+   -- create model/interface for state
+   -- it is about how to create a model to the data which is in the application 
+   -- we get correct and strict model when we keep strict rules and it will accept only when follow that format otherwise not
+   -- here we use "interface" concept to create the structure for an object. using "interface" keyword
+   -- 
+  -->
+
+<!-- <div class="row mt-4">
+  <div class="col-2">
+    User Name:
+  </div>
+  <div class="col-4">
+    <input type="text" class="form-control" #name>
+  </div>
+  <div class="col-2">
+    <button class="btn btn-primary" (click)="updateName(name)">Update</button>
+  </div>
+</div>
+
+<div class="row mt-4">
+  <div class="col-2">
+    Email:
+  </div>
+  <div class="col-4">
+    <input type="email" class="form-control" #email>
+  </div>
+  <div class="col-2">
+    <button class="btn btn-primary" (click)="updateEmail(email)">Update</button>
+  </div>
+</div>
+
+<div class="row mt-4">
+  <div class="col-2">
+    Mobile:
+  </div>
+  <div class="col-4">
+    <input type="number" class="form-control" #mobile>
+  </div>
+  <div class="col-2">
+    <button class="btn btn-primary" (click)="updateMobile(mobile)">Update</button>
+  </div>
+</div> -->
+
+
+
+<!-- NGRX Effects 
+    -- it is a separate library.
+    -- it is used to update the store data(state), which comes from an api call.
+       Because ngrx library does not handle any asynchronous call. 
+    -- it will handle the local data which comes at that time only
+    -- NGRX Effects are used to integrate the data "which gets from the asynchronous operation" to this ngrx library
+   
+    --- HOW TO USE NGRX EFFECTS ---
+    -- to use this library, we need to install it.
+      -- **  ng add @ngrx/effects  **
+      -- **  ng add @ngrx/store ng add @ngrx/effects  ** 
+      --  ng add @ngrx/store 
+          --- it is used to handle local/synchronous data
+          --- if the data in the store gets from the asynchronous call and if we want to handle this call through this library
+      --   ng add @ngrx/effects
+          --- it is used to handle asynchronous data  
+      -- can install these both at a time
+    -- After installation, then we need to create effect,
+       to create effect, we need to create a new file and in that should create new class with some name. 
+       And in that class should "inject actions service", because we should observe an action in an effects.
+       here reducer function will observe the action through "on"
+
+ 
+
+
+
+
+
+
+
+
+--> 
+
+
+
+
+
+
+

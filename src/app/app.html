@@ -1,0 +1,241 @@
+<!-- <app-crud></app-crud> -->
+<!-- <app-forms></app-forms> -->
+<!-- <app-about></app-about> -->
+
+<!-- <app-list [list]="clients"></app-list>
+<app-list [list]="employees"></app-list> -->
+
+<!-- <ng-container *ngFor="let num of [2,3,1,5,9,4]">
+    <ng-container *ngIf="num%2==0">
+    {{num}}
+    </ng-container>
+</ng-container>
+
+<ng-container>    
+<h1>APP COMPONENT</h1>
+<div class="row">
+    <div class="col-6">
+        <app-list [list]="clients">
+            <h2>Clients</h2> 
+        </app-list>
+    </div>
+    <div class="col-6">
+       <app-list [list]="employees">
+           <h2>Employees</h2>
+       </app-list> 
+       
+    </div>
+</div>
+</ng-container> -->
+
+<!-- <div *ngIf="login;else temp">logged in success</div>
+<ng-template #temp>this is template</ng-template> -->
+
+<!-- <ng-template></ng-template> -->
+<!-- <app-list> 
+    <div>this will execute</div>
+</app-list> -->
+
+<!-- <form action="">
+    username:<input type="text" class="form-control w-50 m-2 " ngModel name="uname" #un="ngModel" required minlength="4">
+    password:<input type="password" class="form-control w-50 m-2 " ngModel name="pwd" #p="ngModel" required minlength="4">
+<button (click)="show(un,p)">click</button>
+</form> -->
+
+<!-- <form action="">
+    <div ngModelGroup #group="ngModelGroup">
+    username:<input type="text" class="form-control w-50 m-2 " ngModel name="uname" #un="ngModel" required minlength="3">
+    <ng-container *ngIf="un.touched">
+    <p class="err-msg" *ngIf="un.errors?.['required']">*username is required</p>  --if required inside errors which is inside username is true then this message should display--
+    <p class="err-msg" *ngIf="un.errors?.['minlength']">*username should be minimum 4 characters</p>
+    </ng-container>
+
+    password:<input type="password" class="form-control w-50 m-2 " ngModel name="pwd" #p="ngModel" required minlength="6">
+    <p class="err-msg" *ngIf="p.touched && p.errors?.['required']">*password is required</p>
+    <p class="err-msg" *ngIf="p.touched && p.errors?.['minlength']">*password should be minimum 6 characters</p>
+
+    </div>
+    <button (click)="show(un,p,group)">click</button>
+ </form> -->
+<!-- {{group.value | json}}<br>
+ {{un.value | json}}<br>
+ {{p.value | json}} -->
+
+<!-- <form action="" ngForm #logform="ngForm" (ngSubmit)="submit(logform)">
+    username:<input type="text" ngModel name="uname" #un="ngModel" required minlength="3">
+    <p class="err-msg" *ngIf="un.touched && un.errors?.['required']">*username must</p>
+    password:<input type="password" ngModel name="pwd" #ps="ngModel">
+    email:<input type="email" ngModel name="email" #em="ngModel">
+    <button class="btn btn-success">submit</button>
+</form> -->
+
+<!-- <app-directive></app-directive> -->
+
+<!-- <ng-template [ngIf]="show">
+        <h1>this is structural directive</h1>
+     </ng-template> -->
+
+<!-- <app-test-component1></app-test-component1> -->
+
+<!-- <h1>This Is App Component</h1> -->
+<!-- <nav>
+  <a routerLink="/">Home</a> |
+  <a routerLink="/lazyc1">Lazy Module 1</a>
+</nav> -->
+<!-- <hr> -->
+
+<!--
+    ----------ngOnchange-----------
+<input type="text" [(ngModel)]="pdata">
+<app-hooks [cdata]="pdata"></app-hooks> -->
+
+<!-- 
+    ----------ngOnInit-----------
+<app-hooks [odata]="ondata"></app-hooks> 
+-->
+
+<!--  ----------ngDocheck----------- -->
+
+<!-- <div class="w-50 m-4">
+   <input type="text" class="form-control" [(ngModel)]="mobile">
+   <button class="btn btn-primary mt-2" (click)="addmobile()">click</button>
+</div> -->
+
+<!--  ----------ngAfterViewInit----------- -->
+
+<!-- <p #h>ngAfterViewInit</p> -->
+<!-- <h3>{{counter}}</h3> -->
+<!-- <button (click)="updateCounter()">change</button> -->
+<!-- <app-hooks></app-hooks>  -->
+
+<!--  ----------ngAfterContentInit and ngAfterContentchecked----------- -->
+<!-- <h1>This is App Component</h1>
+{{i}}
+<button (click)="increment()">Increment</button>
+<app-hooks>{{wish}}</app-hooks> -->
+
+<!-- ------------ngOnDestroy-------------- -->
+
+<!-- <ul class="nav nav-pills mt-4">
+  <li class="nav-item">
+    <a class="nav-link activee" routerLink="/hooks">Hooks</a>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link activee" routerLink="/about">About</a>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link activee" routerLink="/contact">Contact</a>
+  </li>
+</ul> -->
+<!-- <router-outlet></router-outlet> -->
+
+<!-- ----------simple subject--------------- -->
+<!-- <div class="container">
+ <app-subject-todoform></app-subject-todoform>
+  <app-subject-todolist></app-subject-todolist>
+<app-rxjs></app-rxjs>
+</div> -->
+
+<!-- ----------------Behavior subject----------- -->
+<!-- <app-rxjs></app-rxjs> -->
+
+<!-- <app-behaviorsubject-products></app-behaviorsubject-products> -->
+<!-- <router-outlet></router-outlet> -->
+
+<!-- <h1>HTTP Interceptors in Angular</h1> -->
+
+<!-- setp 1:
+      --app.config.ts--
+      providers: [provideHttpClient(
+          withInterceptors([changeInterceptor])  //add this while using interceptors
+        ),
+
+step 2:
+      --app.ts--
+      constructor(private http:HttpClient){}
+      ngOnInit():void{
+      this.http.post('https://fakestoreapi.com/products',{}).subscribe(
+        (data)=>{console.log(data)}
+      )
+      }
+
+
+step 3:
+       --change-interceptor.ts--
+  console.log('Original Method:', req.method);
+
+  const postReq = req.clone({
+    method: 'POST',
+    body: {} // POST must have a body
+  });
+
+  console.log('Modified Method:', postReq.method);
+  
+
+
+  ---to keep headers for authentications and ---
+
+  console.log('Original Method:', req.method);
+  let token = "prasannasha123235446ganti";
+  const postReq = req.clone({
+    method: 'POST',
+    body: {
+      product: "redmi note 11"
+    }, // POST must have a body
+    //in http request,headers is one object and 
+    // we can keep multiple headers in that object like authorization(is token service),content type,...
+
+    headers: new HttpHeaders(        //instead of writing this in all the places where http request was written where we want to perform any task the we write that here only
+      {
+        Authorization: `Bearer ${token}`
+      }
+    )
+
+  });
+
+  console.log('Modified Method:', postReq.method);
+
+  return next(postReq).pipe(
+    catchError(           //executes if it is http response
+      (e: any) => {
+        console.log(e);
+        if (e.status == 404) {
+          console.log("invalid url")
+        }
+        return throwError("errrr..")
+      }
+    ),
+
+    tap((e) => {
+      if (e instanceof HttpResponse) //is used to check whether particular thing belongs to particular category or not and it prints only incase of response
+        console.log(e)
+    }  //tap() is used to display the data which gets from server
+    )
+  );
+
+  return next(req);
+-->
+
+
+<app-rxjs></app-rxjs>
+
+
+<!-- <app-ngrx></app-ngrx>
+
+
+<table class="table table-bordered mt-4 w-50">
+  <thead>
+    <tr>
+      <th>Name:</th>
+      <th>Email:</th>
+      <th>Mobile:</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>{{user.name}}</td>
+      <td>{{user.email}}</td>
+      <td>{{user.mobile}}</td>
+    </tr>
+  </tbody>
+</table> -->

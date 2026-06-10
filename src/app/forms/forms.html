@@ -1,0 +1,347 @@
+<!-- <p>forms works!</p> -->
+
+<!-- TEMPLATE DRIVEN FORMS -->
+<!-- normal form  -->
+<!-- <form action="">
+    username:<input type="text" class="form-control w-50 m-2">
+    password:<input type="password" class="form-control w-50 m-2">
+    <button>submit</button>
+</form> -->
+<!-- <br> -->
+<!-- FORM CONTROL(use ngmodel) -->
+<!-- <form action="">
+    username:<input type="text" class="form-control w-50 m-2" ngModel name="u" #u="ngModel">
+    password:<input type="password" class="form-control w-50 m-2" ngModel name="p" #p="ngModel">
+    <button class="btn btn-primary" (click)="show(u,p)">submit</button>
+</form> -->
+
+<!-- FORM GROUP(use ngmodelgroup) -->
+<!-- <form action="" >
+    <div ngModelGroup #temp="ngModelGroup">
+    username:<input type="text" class="form-control w-50 m-2" name="username" ngModel #uname="ngModel">
+    password:<input type="text" class="form-control w-50 m-2" name="password" ngModel #psd="ngModel">
+    </div>
+    <button class="btn btn-primary" (click)="display(uname,psd,temp)">submit</button>
+</form> -->
+
+<!-- VALIDATIONS & ERROR HANDLING -->
+ <!-- <form action="">
+    <div ngModelGroup #sample="ngModelGroup">
+    username:<input type="text" class="form-control w-50 m-2" ngModel name="name" #un="ngModel" required minlength="3">
+    <p class="err-msg" *ngIf="un.touched && un.errors?.['required']">*username is must</p>
+    <p class="err-msg" *ngIf="un.touched && un.errors?.['minlength']">*minlength is 4</p>
+    
+    password:<input type="password" class="form-control w-50 m-2" ngModel name="pswd" #ps="ngModel" required minlength="4">
+    <p class="err-msg" *ngIf="ps.touched && ps.errors?.['required']">*password is must</p>
+    <p class="err-msg" *ngIf="ps.touched && ps.errors?.['minlength']">*password should be atleast 6 characters</p>
+    </div>
+    <button class="btn btn-primary" (click)="focus(un,ps,sample)">submit</button>
+</form> -->
+
+<!-- NGFORM(ngForm and ngSubmit) -->
+<!-- <form action="" ngForm #form="ngForm" (ngSubmit)="visible(form)">
+    username:<input type="text" class="form-control" ngModel name="usrn" #name="ngModel" required minlength="3">
+    <p class="err-msg" *ngIf="name.touched && name.errors?.['required']">*username is must</p>
+    <p class="err-msg" *ngIf="name.touched && name.errors?.['minlength']">*minlength is 3</p>
+    password:<input type="password" class="form-control" ngModel name="psword" #pass="ngModel" required minlength="4">
+    <p class="err-msg" *ngIf="pass.touched && pass.errors?.['required']">*password is must</p>
+    <p class="err-msg" *ngIf="pass.touched && pass.errors?.['minlength']">*minlength is 4</p>
+    <button class="btn btn-primary">click</button>
+</form> -->
+
+<!-- setValue() & patchValue() -->
+<!-- <form action="" ngForm #nform="ngForm" (ngSubmit)="submit(nform)">
+    fullname:<input type="text" class="form-control w-50 m-2" ngModel name="fname" #fn="ngModel">
+    password:<input type="text" class="form-control w-50 m-2" ngModel name="fpass" #fp="ngModel">
+    <button class="btn btn-primary">click</button>
+</form> -->
+ <!-- applying to formGroup -->
+<!-- <form action="">
+    <div ngModelGroup #tem="ngModelGroup">
+        firstname:<input type="text" class="form-control w-50 m-2" ngModel name="f" #fe="ngModel">
+        lastname:<input type="text" class="form-control w-50 m-2" ngModel name="l" #ln="ngModel">
+        <button (click)="dis(tem)">submit</button>
+    </div>
+</form> -->
+<!-- applying to formControl -->
+<!-- <form action="">
+    name:<input type="text" class="form-control w-50 m-2" ngModel name="name" #n="ngModel">
+    email:<input type="text"class="form-control w-50 m-2" ngModel name="email" #e="ngModel">
+    <button (click)="showform(n,e)">click</button>
+</form> -->
+
+<!-- applying to nested forms (ngform->formgroup) -->
+<!--<form #nsform="ngForm">
+    <div ngModelGroup="personal" #tem="ngModelGroup" name="personal">
+        firstname:<input type="text" class="form-control w-50 m-2" ngModel name="f" #fe="ngModel">
+        lastname:<input type="text" class="form-control w-50 m-2" ngModel name="l" #ln="ngModel">
+        <button (click)="reflect(nsform)">reflect</button>
+    </div>
+</form> -->
+
+
+<!-- REACTIVE FORMS -->
+
+<!-- reactive forms -->
+<!-- <form [formGroup]="login">
+    username:<input type="text" formControlName="uname">
+    password:<input type="password" formControlName="pass">
+    <button class="btn btn-success" (click)="show()">show</button>
+</form> -->
+<!--{{login.value|json}} --> <!--to display the value on html-->
+ 
+<!-- validations -->
+<!-- <form [formGroup]="reg">
+    name:<input type="text" class="form-control w-50 m-2" formControlName="name"> -->
+    <!-- <div class="err-msg" *ngIf="reg.get('name')?.touched && reg.get('name')?.hasError('required')">*username is must</div>
+    <div class="err-msg" *ngIf="reg.get('name')?.touched && reg.get('name')?.hasError('minlength')">*username minlength is 4</div> -->
+
+    <!-- <div class="err-msg" *ngIf="reg.controls['name']?.touched && reg.errors?.['required']">*username is must</div>
+    <div class="err-msg" *ngIf="reg.controls['name']?.touched && reg.errors?.['minlength']">username minlength is 4</div>
+    
+    email:<input type="email" class="form-control w-50 m-2" formControlName="email">
+    <div class="err-msg" *ngIf="reg.get('email')?.hasError('required')">*username is must</div>
+    <div class="err-msg" *ngIf="reg.get('email')?.hasError('minlength')">*minlength is 4</div>
+    <button class="btn btn-success" (click)="submit()">click</button>
+</form> -->
+
+<!-- formArray -->
+<!-- <form action="" [formGroup]="testform">
+    <div formArrayName="mobilenums"> -->
+        <!--<div class="d-flex" *ngFor="let m of testform.controls['mobilenums']['controls'];index as i"> -->  <!--To iterate the properties inside controls which is inside mobilenums, which is inside an object called controls and which is inside formgroup (formgroup -- >controls-- >mobilenums-- >controls--has list of properties)-->
+            <!-- mobile{{i+1}}:<input type="text" class="form-control w-50 m-2" formControlName="{{i}}">
+          <button class="btn" (click)="delete(i)">❌</button> 
+        </div>
+    </div>
+</form>
+<button (click)="add()">add</button> -->                                                                                 
+
+<!-- form builder -->
+<!-- <form [formGroup]="regform">
+        name:<input type="text"  class="form-control w-50 m-2" formControlName="name">
+        email:<input type="email" class="form-control w-50 m-2" formControlName="email">
+        mobile:<input type="text" class="form-control w-50 m-2" formControlName="mobile">
+        test::<input type="text" class="form-control w-50 m-2" formControlName="test"> -->
+        <!-- grp1:fb.group({})(can also write formgroups)-->
+        <!-- <div formArrayName="arr">
+                <div *ngFor="let m of arr.controls; let i = index">
+                    array{{i}}:<input type="text" class="form-control w-50 m-2" [formControlName]="i">
+                </div>
+             </div>
+        <button (click)="click()">click</button>
+     </form> -->
+
+<!-- EXPLANATION
+case A- new FormGroup() (manual)
+Here, regform.controls is just a simple JavaScript object.
+So when you do this:
+regform.controls['arr']['controls']
+TypeScript doesn’t know exactly what’s inside arr,
+but it doesn’t stop you, because typing is loose here.
+✅ So it “works” — no error (but not type-safe).
+
+Case B — FormBuilder
+FormBuilder is newer and strictly typed (especially after Angular v14).
+When you do:
+this.regform = this.fb.group({
+    arr: this.fb.array([
+    this.fb.control(''),
+    this.fb.control('')
+  ])
+});
+TypeScript now says:
+this.regform.controls → is a record of AbstractControl objects.
+this.regform.controls['arr'] → is of type AbstractControl.
+But AbstractControl can be FormControl, FormGroup, or FormArray —
+TypeScript doesn’t know which one you mean.
+So when you add .controls after that:
+regform.controls['arr']['controls']
+TypeScript complains:
+❌ Property 'controls' does not exist on type 'AbstractControl'
+Because not all AbstractControls have .controls.
+Only FormGroup and FormArray have .controls. -->
+
+
+<!-- custom validations -->
+<!-- <form [formGroup]="grp">
+        name:<input type="text" class="form-control w-50 m-2" formControlName="name">
+        <p class="err-msg" *ngIf="grp.get('name')?.touched && grp.get('name')?.errors?.['required']">*lastname is must</p>
+        <p class="err-msg" *ngIf="grp.get('name')?.touched && grp.get('name')?.errors?.['noupper']">*should have atleast one upper case letter</p> 
+        [ Note: ?. (optional chaining) ]
+
+        password:<input type="password" class="form-control w-50 m-2" formControlName="password">
+        <p class="err-msg" *ngIf="grp.get('password')?.touched && grp.get('password')?.errors?.['required']">*lastname is must</p>
+        <p class="err-msg" *ngIf="grp.get('password')?.touched && grp.get('password')?.errors?.['noupper']">*must contain atleast one uppercase,lowercase,digit</p>
+        <button class="btn" (click)="click()">click</button>
+     </form> -->
+
+
+<!-- Async validations -->
+<!-- <form action="" [formGroup]="agrp">
+        name:<input type="text" class="form-control w-50 m-2" formControlName="username">
+        <p class="err-msg" *ngIf="agrp.get('username')?.touched && agrp.get('username')?.errors?.['required']">*username is required</p>
+        <p class="err-msg" *ngIf="agrp.get('username')?.touched && agrp.get('username')?.errors?.['duplicateuser']">*username already exists</p>
+     </form>
+     <button (click)="click()">click</button> -->
+
+
+<!-- <table class="table stbl table-success table-striped">
+        <thead>
+            <tr>
+            <th>Id</th>
+            <th>Name</th>
+            <th>Username</th>
+            <th>Email</th>
+            <th>Address</th>
+            </tr>
+        </thead>
+
+    <tbody> -->
+        <!-- --with subscription -->
+    <!-- <tr *ngFor="let user of users">
+        <th scope="row">{{user.id}}</th>
+        <td>{{user.name}}</td>
+        <td>{{user.username}}</td>
+        <td>{{user.email}}</td> -->
+        <!-- <td>{{user.address.street}}</td> -->
+    <!-- </tr> -->
+        
+    <!-- if we use json then we don't require to use subscription-->
+    <!-- <tr *ngFor="let u of users | async">
+        <th scope="row">{{u.id}}</th>
+        <td>{{u.name}}</td>
+        <td>{{u.username}}</td>
+        <td>{{u.email}}</td>
+        <td>{{u.address.street}}</td>
+    </tr> 
+    </tbody>
+</table> -->
+
+
+<!-- Type Annotation -->
+<!-- {{n}} -->
+
+<!-- Sign Up Form with Template Driven Forms-->
+<!-- <div class="border-3 border-primary card w-50 mt-4 mx-auto bg-primary">
+    <h4 class="text-center">Sign Up</h4>
+    <div class="card-body bg-light">
+        <form action="" ngForm #form="ngForm" (ngSubmit)="submit(form)">
+            <div class="form-group border-dark">
+                <label for="fname">Full Name</label>
+                <input type="text" id="fname" name="fullname" class="form-control" ngModel required>
+                <div class="err-msg" *ngIf="form.controls['fullname']?.['touched'] && form.controls['fullname']?.['errors']">
+                    <div class="" *ngIf="form.controls['fullname']?.['errors']?.['required']">
+                        *full name is required
+                    </div>
+                </div>
+
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" class="form-control" ngModel required email>
+                <div class="err-msg" *ngIf="form.controls['email']?.['touched'] && form.controls['email']?.['errors']">
+                    <div class="" *ngIf="form.controls['email']?.['errors']?.['required']">
+                        *email is required
+                    </div>
+                    <div *ngIf="form.controls['email']?.['errors']?.['email']">
+                        *enter correct email address
+                    </div>
+                </div>
+
+                <label for="psw">Password</label>
+                <input type="password" id="psw" name="password" class="form-control" ngModel required minlength="6">
+                <div class="err-msg" *ngIf="form.controls['password']?.['touched'] && form.controls['password']?.['errors']">
+                    <div class="" *ngIf="form.controls['password']?.['errors']?.['required']">
+                        *password is required
+                    </div>
+                    <div class="" *ngIf="form.controls['password']?.['errors']?.['minlength']">
+                        *minimum 6 characters
+                    </div>
+                </div>
+
+                <label for="cpsw">Confirm Password</label>
+                <input type="password" id="cpsw" name="cpassword" class="form-control" ngModel required>
+                <div class="err-msg invalid" *ngIf="form.controls['cpassword']?.['touched'] && form.controls['password']?.['value']!=form.controls['cpassword']?.['value']">
+                    *password must match
+                </div>
+
+                <div>Gender</div>
+              <input type="radio" name="gender" value="F" ngModel>Female
+                <input type="radio" name="gender" value="M" ngModel>Male
+                
+                <div>   
+                    <input type="checkbox" id="sub" name="subscribe" ngModel>
+                    <label for="sub">Subscribe</label>
+                </div>   
+
+                <button class="btn btn-primary">Subscribe</button>
+            </div>
+        </form>
+    </div>
+</div> -->
+
+
+<!-- --reactive form validation with getter function-- -->
+<div class="card w-50 mt-4 mx-auto">
+    <h4>REACTIVE FORM(using getter function)</h4>
+    <div class="card-body">
+        <form action="" [formGroup]="form">
+            <div class="form-group">
+                Name:<input type="text" class="form-control" formControlName="fname">
+                <div class="err-msg" *ngIf="getc('fname')?.['touched'] && getc('fname')?.['errors']">
+                    <div class="" *ngIf="gete('fname')?.['required']">*Name is required</div>
+                </div>
+                Email:<input type="email" class="form-control" formControlName="eml" email>
+                <div class="err-msg invalid" *ngIf="getc('eml')?.['touched'] && getc('eml')?.['errors']">
+                    <div class="" *ngIf="getc('eml')?.['errors']?.['required']">*Email is required</div>
+                    <div class="" *ngIf="getc('eml')?.['errors']?.['email']">*Invalid Email</div>
+                </div>
+
+                Password:<input type="password" class="form-control" formControlName="psw">
+                <div class="err-msg" *ngIf="getc('psw')?.['touched'] && getc('psw')?.['errors']">
+                    <div class="" *ngIf="getc('psw')?.['errors']?.['required']">*password is required</div>
+                    <div class="" *ngIf="getc('psw')?.['errors']?.['minlength']">*should have minimum 4 characters</div>
+                </div>
+                
+                Confirm Password:<input type="password" class="form-control" formControlName="cpsw">
+                <div class="err-msg" *ngIf="getc('cpsw')?.['touched'] && getc('psw')?.['value']!=getc('cpsw')?.['value']">*password should match</div>
+
+                <button class="btn btn-primary" (click)="submit(form)">submit form</button>
+
+            </div>
+        </form>
+    </div>
+
+
+</div>
+
+
+
+
+
+
+
+<!-- in general,we will divide an application into features and 
+in angular that features will be called as modules. 
+
+module is about dividing features of application 
+like user as 1 feature and admin as 1 feature,etc.
+group of features will be under 1 module and all similar 
+and related ones will be divided under 1 section then is called MODULE
+in order to maintain easily
+
+module will be created immediately when an application was created in angular
+Angular will have atleast 1 module, it is also a typescript file
+
+in MODULE,We have 
+ components,directives,services,pipes 
+
+here we will create new Component, previously when we create a component,it will comes in App Module 
+to create a component in newly created module, we use command as
+   >ng g c test/testcomponent --module=test
+
+   here, test/testcomponent  defines path,we set this path
+   module=test  defining the module, that is in which module it has to create
+   
+ In "app.config.ts" import importProvidersFrom,TestModule 
+  and write inside providers as importProvidersFrom(TestModule) 
+
+import test-component1 in app component's typescript file and test component's selector tag in app component's html file -->
